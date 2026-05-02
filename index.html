@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Campus Board — Events &amp; Competitions</title>
+  <meta name="description" content="Never miss a campus event. Browse competitions, auditions, workshops, and more — or post your own." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app" id="app">
+
+    <!-- ── MASTHEAD ── -->
+    <header class="masthead">
+      <div class="masthead-left">
+        <div class="college-name">Campus Bulletin Board</div>
+        <div class="bulletin-title">The Campus Board</div>
+        <div class="bulletin-sub">Events &bull; Competitions &bull; Auditions &bull; Workshops</div>
+      </div>
+      <button class="add-btn" onclick="openAddForm()">+ Post an Event</button>
+    </header>
+
+    <!-- ── NAV TABS ── -->
+    <nav class="nav-bar">
+      <button class="nav-tab active" onclick="switchView('list', this)">List View</button>
+      <button class="nav-tab"        onclick="switchView('calendar', this)">Calendar</button>
+    </nav>
+
+    <!-- ── SEARCH & CATEGORY FILTERS ── -->
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <span class="search-icon">&#9906;</span>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search events, venues, clubs…"
+          oninput="render()"
+          aria-label="Search events"
+        />
+      </div>
+      <button class="cat-filter active" onclick="setFilter('All', this)">All</button>
+      <button class="cat-filter"        onclick="setFilter('Competition', this)">Competition</button>
+      <button class="cat-filter"        onclick="setFilter('Audition', this)">Audition</button>
+      <button class="cat-filter"        onclick="setFilter('Workshop', this)">Workshop</button>
+      <button class="cat-filter"        onclick="setFilter('Cultural', this)">Cultural</button>
+      <button class="cat-filter"        onclick="setFilter('Sports', this)">Sports</button>
+      <button class="cat-filter"        onclick="setFilter('Academic', this)">Academic</button>
+    </div>
+
+    <!-- ── VIEWS ── -->
+    <main>
+      <div id="list-view"></div>
+      <div id="calendar-view" style="display:none"></div>
+    </main>
+
+  </div><!-- /.app -->
+
+  <!-- ── MODALS (populated by JS) ── -->
+  <div id="event-modal"    style="display:none"></div>
+  <div id="add-form-modal" style="display:none"></div>
+
+  <!-- ── TOAST ── -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
